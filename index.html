@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#08080a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://api.montramarkets.xyz; connect-src 'self' https://api.montramarkets.xyz https://rpc.montramarkets.xyz; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>mYIELD Exit: the first price and exit for mYIELD</title>
+<meta name="description" content="Montra’s mYIELD can’t be transferred. This desk quotes what redeeming it pays, leg by leg, with a batch-exit plan and a composite recipe that mirrors its twelve legs.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://montra-myield-exit.pages.dev/">
+<meta property="og:title" content="mYIELD Exit: the first price and exit for mYIELD">
+<meta property="og:description" content="mYIELD can’t be sold by design. A desk that quotes the exit, a plan for selling in slices, and a composite recipe that mirrors its twelve legs.">
+<meta property="og:image" content="https://montra-myield-exit.pages.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="mYIELD Exit: the first price and exit for mYIELD">
+<meta name="twitter:description" content="What redeeming Montra’s mYIELD pays, leg by leg, plus a plan for selling in slices.">
+<meta name="twitter:image" content="https://montra-myield-exit.pages.dev/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2308080a'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23d8ff5a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+<a class="skip" href="#desk">Skip to the cash-out desk</a>
+
+<header class="navwrap">
+  <div class="nav">
+    <a class="brand" href="#top">mYIELD<span>Exit</span></a>
+    <nav class="navlinks" aria-label="Sections">
+      <a href="#desk">Desk</a>
+      <a href="#batch">Batch exit</a>
+      <a href="#mirror">MYX mirror</a>
+      <a href="#method">Method</a>
+    </nav>
+    <a class="navcta" href="#desk">Open the desk
+      <span class="cir" aria-hidden="true"><svg class="ico" viewBox="0 0 16 16" width="12" height="12" focusable="false"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <h1>mYIELD can’t be sold<em>by design.</em></h1>
+      <p class="sub">Montra’s staking reward is a twelve-token basket with no pool to sell into: its contract refuses transfers.
+        We wrote the same twelve legs into a <span class="hl">composite</span> recipe (MYX, pending mint) and built the
+        <span class="hl">desk</span> that quotes what redeeming it pays, to the dollar.</p>
+      <div class="cta-row">
+        <a class="btn btn-solid" href="#desk">Open the cash-out desk
+          <span class="cir" aria-hidden="true"><svg class="ico" viewBox="0 0 16 16" width="14" height="14" focusable="false"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a class="btn btn-ghost" href="#method">Read the method</a>
+      </div>
+      <p class="meta-line">Montra Holidays · Composites track</p>
+    </div>
+
+    <aside class="hero-card shell" aria-label="mYIELD at a glance">
+      <div class="core">
+        <div class="pay">
+          <span class="k">NAV per share</span>
+          <span class="v" id="big-px">—</span>
+          <span class="s" id="big-px-sub">Loading…</span>
+          <div class="spark-wrap" id="spark-wrap" hidden>
+            <div class="spark-head">
+              <div class="spark-ranges" id="spark-ranges" role="group" aria-label="Sparkline range">
+                <button type="button" data-range="24h" aria-pressed="false">24h</button>
+                <button type="button" data-range="7d" class="on" aria-pressed="true">7d</button>
+                <button type="button" data-range="30d" aria-pressed="false">30d</button>
+              </div>
+              <span class="spark-cap" id="spark-cap"></span>
+            </div>
+            <svg class="spark" id="spark" viewBox="0 0 220 34" preserveAspectRatio="none" aria-hidden="true"></svg>
+          </div>
+        </div>
+        <dl class="facts" id="facts"></dl>
+        <p class="stamp">No pool, no price, no exit.</p>
+      </div>
+    </aside>
+  </section>
+
+  <div class="legs-strip wrap" id="legs-strip" aria-hidden="true"></div>
+
+  <section class="why wrap">
+    <div class="why-grid">
+      <h2 class="display" id="why-head">On 25 December, <span id="why-minted">…</span> mYIELD lands in winners’ wallets.</h2>
+      <div class="why-side">
+        <div class="why-x" id="why-x">—</div>
+        <p class="why-x-cap">of today’s supply</p>
+        <p class="why-sub" id="why-sub">Loading…</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="desk" tabindex="-1">
+    <header class="sechead">
+      <h2 class="display">What an exit pays.</h2>
+      <p class="sechead-sub">Enter any amount of mYIELD. The desk lists every token the redeem pays out, the fee its route charges,
+        the depth behind it, and what lands in your wallet after the selling.</p>
+    </header>
+
+    <div class="desk-grid">
+      <div class="panel shell">
+        <div class="core">
+          <label class="lab" for="amt">mYIELD to cash out</label>
+          <div class="field">
+            <input id="amt" name="amount" type="number" min="0" step="any" value="0" inputmode="decimal"
+                   autocomplete="off" spellcheck="false" aria-describedby="amt-usd">
+            <span class="unit" aria-hidden="true">mYIELD</span>
+          </div>
+          <p class="hint" id="amt-usd">—</p>
+          <div class="presets" id="presets" role="group" aria-label="Quick amounts"></div>
+          <div class="wallet-row">
+            <input id="wallet" name="wallet" type="text" placeholder="Paste a wallet address to read its mYIELD" autocomplete="off" spellcheck="false" aria-label="Wallet address to look up mYIELD balance">
+            <button type="button" class="act-btn" id="wallet-btn">Check</button>
+          </div>
+          <p class="wallet-msg" id="wallet-msg" hidden></p>
+          <div class="desk-actions">
+            <button type="button" class="act-btn" id="copy-link">Copy link</button>
+            <button type="button" class="act-btn" id="copy-contracts">Copy contracts</button>
+            <button type="button" class="act-btn" id="refresh-btn">Refresh</button>
+            <a class="act-btn" id="share-x" href="https://x.com/intent/tweet" target="_blank" rel="noreferrer">Share on X</a>
+            <span class="as-of" id="as-of"></span>
+          </div>
+        </div>
+      </div>
+      <div class="kpis" id="kpis" role="group" aria-label="Cash-out totals"></div>
+      <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="ledger shell">
+      <section class="core" aria-label="Legs ledger, scrolls horizontally on narrow screens" tabindex="0">
+        <div class="mode-bar">
+          <div class="seg" id="exit-mode" role="group" aria-label="Exit route comparison">
+            <button type="button" data-mode="inkind" class="on" aria-pressed="true">In kind → sell</button>
+            <button type="button" data-mode="hype" aria-pressed="false">redeemForHype (one tx, pausable)</button>
+          </div>
+          <p class="mode-note" id="mode-note"></p>
+          <span class="scroll-hint" aria-hidden="true">Scroll →</span>
+        </div>
+        <table id="legs">
+          <caption class="sr-only">Each leg of mYIELD: tokens received, USD value, pool fee, depth, impact and net cash</caption>
+          <thead>
+            <tr>
+              <th scope="col">Leg</th><th scope="col" class="r">Weight</th><th scope="col" class="r">You get</th><th scope="col" class="r">Value</th>
+              <th scope="col" class="r">Fee</th><th scope="col" class="r">Depth</th><th scope="col" class="r">Impact</th><th scope="col" class="r">Net cash out</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+          <tfoot></tfoot>
+        </table>
+        <p class="fine">Fee is the sum of hops along the vault’s exit path: 1–5% in a launch pool plus 0.3% on the hub
+          when routed through KNTQ (click the hop badge to expand). Depth is the quote side of the pool’s active liquidity (L ÷ √P from its live state), in USD.
+          Market cap runs 7–19× deeper than that. Impact cost ≈ value² / (2 · depth), capped at the leg’s value; legs above 3% of depth are flagged
+          as estimates beyond the linear range. Redeem in kind costs no fee and cannot be paused.</p>
+      </section>
+    </div>
+  </section>
+
+  <section class="wrap" id="batch">
+    <header class="sechead">
+      <h2 class="display">An exit is a <em>liquidity job.</em></h2>
+      <p class="sechead-sub">Each leg measured against the day’s flow. We cap a slice at <span id="batch-cap-pct">10%</span> of 24h volume so somebody is
+        on the other side, and flag any leg that would swallow the room.</p>
+    </header>
+    <div class="ledger shell">
+      <section class="core" aria-label="Batch exit plan, scrolls horizontally on narrow screens" tabindex="0">
+        <div class="batch-bar">
+          <div class="seg" id="slice-pct" role="group" aria-label="Slice size as share of 24h volume">
+            <button type="button" data-pct="0.1" class="on" aria-pressed="true">10% flow</button>
+            <button type="button" data-pct="0.25" aria-pressed="false">25% flow</button>
+            <button type="button" data-pct="0.5" aria-pressed="false">50% flow</button>
+          </div>
+          <div class="batch-acts">
+            <button type="button" class="act-btn" id="copy-csv">Copy CSV</button>
+            <button type="button" class="act-btn" id="copy-json">Copy JSON</button>
+            <span class="scroll-hint" aria-hidden="true">Scroll →</span>
+          </div>
+        </div>
+        <table id="batch-table">
+          <caption class="sr-only">Each leg against 24h trading volume: share of daily flow, slices, sliced impact and plan</caption>
+          <thead><tr><th scope="col">Leg</th><th scope="col" class="r">Exit</th><th scope="col" class="r">24h flow</th><th scope="col" class="r">Share</th><th scope="col" class="r">Slices</th><th scope="col" class="r">Sliced impact</th><th scope="col">Plan</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="fine" id="batch-note"></p>
+      </section>
+    </div>
+  </section>
+
+  <section class="wrap" id="mirror">
+    <header class="sechead">
+      <h2 class="display">The same basket, <em>made transferable.</em></h2>
+      <p class="sechead-sub">A Montra composite whose legs are exactly mYIELD’s twelve. Once minted, one share carries the
+        same value, and unlike mYIELD it is an ERC-20 you can hold, send and trade.</p>
+    </header>
+    <div class="mirror shell">
+      <div class="core">
+        <div class="mirror-head">
+          <div>
+            <p class="mirror-k">1 MYX share holds</p>
+            <p class="mirror-v" id="mirror-nav">—</p>
+          </div>
+          <div>
+            <p class="mirror-status" id="mirror-status">Checking…</p>
+            <p class="mirror-leg">weight · target · 24h</p>
+          </div>
+        </div>
+        <div class="mirror-grid" id="mirror-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="method">
+    <header class="sechead">
+      <h2 class="display">How the numbers are made.</h2>
+    </header>
+    <div class="method-grid">
+      <article class="m-item"><h3>NAV</h3><p>Σ <code>worthPerShare</code> across the twelve legs = <code>value.marked</code>
+        from <code>/api/myield</code>, quoted <b>in HYPE</b>, the unit’s accounting currency. <code>unitUsd</code> from
+        <code>/api/staking</code> turns it into dollars (around $300 a share). <code>value.sale</code> is the same share marked to
+        the sell side. Your amount × a leg’s dollar worth is that leg’s value.</p></article>
+      <article class="m-item"><h3>Tokens &amp; fee</h3><p>Tokens come straight from <code>heldPerShare</code> × your
+        amount. Each holding lists its sequential exit hops in <code>route[]</code>: launch pool (1–5%) plus the 0.3% hub hop
+        when routed via KNTQ. The blended tier weights each leg by value.</p></article>
+      <article class="m-item"><h3>Depth &amp; impact</h3><p>Depth is the quote side of a pool’s active
+        liquidity: <code>L ÷ √P</code> (or <code>L · √P</code> when the quote is token 1), read from the token’s live state
+        and priced in USD. Market cap runs 7–19× deeper than that at this snapshot. Selling <i>A</i> dollars into <i>Q</i> depth moves
+        price ≈ A/Q; average cost ≈ A²/(2Q). Hub legs quote no measurable impact at these sizes and show “hub”.</p></article>
+      <article class="m-item"><h3>Absorption</h3><p>Slices use 24h volume
+        (<code>volume24hUsd</code>): one slice is capped at 10%, 25%, or 50% of a day’s flow (10% by default), ~30 min apart. Impact grows with the
+        square of size, so running <i>n</i> slices divides the cost by <i>n</i>. Not modelled: drift while you wait, MEV,
+        keeper rotations.</p></article>
+    </div>
+    <p class="fine method-fine">Read-only desk: no wallet, no signature, no custody. Only the holder can call
+      <code>redeem</code>. Sources: <code>api.montramarkets.xyz/api/myield</code>, <code>/api/staking</code>, <code>/api/tokens</code>,
+      <code>rpc.montramarkets.xyz</code> · <a href="https://montramarkets.xyz/docs/redeeming" target="_blank" rel="noreferrer">Montra docs: redeeming</a>.</p>
+  </section>
+
+  <footer class="foot wrap">
+    <span class="brand small">mYIELD<span>Exit</span></span>
+    <span id="stamp">—</span>
+  </footer>
+
+</main>
+<script src="app.js"></script>
+<noscript><p class="wrap fine">This desk reads api.montramarkets.xyz and needs JavaScript.</p></noscript>
+</body>
+</html>
